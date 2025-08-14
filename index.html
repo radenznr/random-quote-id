@@ -1,0 +1,74 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kutipin — Random Quote Generator (ID)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Generator kutipan Indonesia — segar, banyak, bisa dikustom (tema, nada, panjang).">
+</head>
+<body>
+  <header class="site-header">
+    <h1>✨ Kutipin</h1>
+    <p class="subtitle">Generator kutipan Indonesia — segar, banyak, dan bisa dikustom.</p>
+  </header>
+
+  <main class="container">
+    <form id="controls" class="card controls" autocomplete="off">
+      <div class="grid">
+        <label class="field">
+          <span>Tema/Topik (opsional)</span>
+          <input type="text" id="topic" placeholder="mis. karier, cinta, persahabatan" />
+        </label>
+
+        <label class="field">
+          <span>Nada</span>
+          <select id="tone">
+            <option value="netral">Netral</option>
+            <option value="motivasi">Motivasi</option>
+            <option value="romantis">Romantis</option>
+            <option value="humoris">Humoris</option>
+            <option value="bijak">Bijak</option>
+            <option value="spiritual">Spiritual</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Panjang</span>
+          <select id="length">
+            <option value="pendek">Pendek</option>
+            <option value="sedang" selected>Sedang</option>
+            <option value="panjang">Panjang</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Jumlah</span>
+          <input type="number" id="count" min="1" max="20" step="1" value="5" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary" id="generateBtn">🎲 Buat Kutipan</button>
+        <button type="button" id="exportBtn" class="btn">⬇️ Ekspor Favorit</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="card" id="results" aria-live="polite">
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty">Belum ada hasil. Klik <b>Buat Kutipan</b> untuk mulai.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Menggunakan <b>OpenAI Responses API</b> + <i>Structured Outputs</i>.
+      Model default: <code>gpt-4o-mini</code> (ubah via <code>OPENAI_MODEL</code> bila perlu). 
+    </p>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

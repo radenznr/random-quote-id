@@ -1,0 +1,15 @@
+{
+  "name": "random-quote-id",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "openai": "^5.1.0"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}
